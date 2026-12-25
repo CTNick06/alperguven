@@ -1,5 +1,25 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // role="button" verilen div'leri klavyeyle de çalıştırır
+  function activateWithKeyboard(element) {
+    element.addEventListener('keydown', (e) => {
+      if (e.target === element && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        element.click();
+      }
+    });
+  }
+
+  const pageMeta = {
+    tr: [document.title, document.querySelector('meta[name="description"]').content],
+    en: ['Abdullah Alper Güven | Cybersecurity Specialist', 'Portfolio of Abdullah Alper Güven: cybersecurity, EDR/NDR, SOAR integrations, SIEM log management, systems and networks.'],
+    de: ['Abdullah Alper Güven | Spezialist für Cybersicherheit', 'Portfolio von Abdullah Alper Güven: Cybersicherheit, EDR/NDR, SOAR-Integrationen, SIEM-Log-Management, Systeme und Netzwerke.'],
+    zh: ['Abdullah Alper Güven | 网络安全专家', 'Abdullah Alper Güven 的作品集：网络安全、EDR/NDR、SOAR 集成、SIEM 日志管理、系统与网络。'],
+    ru: ['Abdullah Alper Güven | Специалист по кибербезопасности', 'Портфолио Abdullah Alper Güven: кибербезопасность, EDR/NDR, интеграции SOAR, управление логами SIEM, системы и сети.']
+  };
+
   
   const langDropdown = document.getElementById('lang-dropdown');
   const langToggleBtn = document.getElementById('lang-toggle');
@@ -29,7 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function setLanguage(lang) {
+    if (!pageMeta[lang]) lang = 'tr';
     document.documentElement.lang = lang;
+    document.title = pageMeta[lang][0];
+    document.querySelector('meta[name="description"]').content = pageMeta[lang][1];
     document.documentElement.classList.remove('lang-en', 'lang-de', 'lang-zh', 'lang-ru');
 
     if (lang === 'en') {
@@ -51,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typingTextElement) {
       charIndex = 0;
       isDeleting = false;
-      typingTextElement.textContent = '';
+      typingTextElement.textContent = reduceMotion ? getRoles()[0] : '';
     }
   }
 
@@ -103,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (langToggleBtn && langDropdown) {
     langToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      langDropdown.classList.toggle('open');
+      langToggleBtn.setAttribute('aria-expanded', langDropdown.classList.toggle('open'));
     });
   }
 
@@ -113,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const selectedLang = opt.getAttribute('data-lang-val');
       setLanguage(selectedLang);
       if (langDropdown) langDropdown.classList.remove('open');
+      langToggleBtn.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -120,6 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     if (langDropdown && !langDropdown.contains(e.target)) {
       langDropdown.classList.remove('open');
+      langToggleBtn.setAttribute('aria-expanded', 'false');
     }
   });
 
@@ -130,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', navMenu.classList.toggle('active'));
     document.body.classList.toggle('nav-active');
   });
 
@@ -138,49 +163,24 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => {
       hamburger.classList.remove('active');
       navMenu.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('nav-active');
     });
   });
 
-  let sectionOffsets = [];
-  let offsetsCalculated = false;
-
-  function calculateOffsets() {
-    sectionOffsets = [];
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-      sectionOffsets.push({
-        id: section.getAttribute('id'),
-        top: section.offsetTop,
-        height: section.clientHeight
-      });
-    });
-    offsetsCalculated = true;
-  }
-
-  window.addEventListener('resize', () => {
-    if (offsetsCalculated) {
-      calculateOffsets();
-    }
-  });
+  const navSections = [...navLinks].map(link => document.querySelector(link.getAttribute('href')));
 
   window.addEventListener('scroll', () => {
-    if (!offsetsCalculated) {
-      calculateOffsets();
-    }
-
     if (window.scrollY > 50) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
 
-    let current = '';
-    for (let i = 0; i < sectionOffsets.length; i++) {
-      if (window.scrollY >= (sectionOffsets[i].top - 200)) {
-        current = sectionOffsets[i].id;
-      }
-    }
+    let current = 'home';
+    navSections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 200) current = section.id;
+    });
 
     navLinks.forEach(link => {
       link.classList.remove('active');
@@ -195,23 +195,23 @@ document.addEventListener('DOMContentLoaded', () => {
   function getRoles() {
     if (document.documentElement.classList.contains('lang-en')) {
       return [
-        "Cybersecurity Specialist"
+        "SOAR & Playbook Automation", "EDR / NDR / SIEM", "Purple Team"
       ];
     } else if (document.documentElement.classList.contains('lang-de')) {
       return [
-        "Spezialist für Cybersicherheit."
+        "SOAR- & Playbook-Automatisierung", "EDR / NDR / SIEM", "Purple Team"
       ];
     } else if (document.documentElement.classList.contains('lang-zh')) {
       return [
-        "网络安全专家。"
+        "SOAR 与剧本自动化", "EDR / NDR / SIEM", "紫队实践"
       ];
     } else if (document.documentElement.classList.contains('lang-ru')) {
       return [
-        "Специалист по кибербезопасности"
+        "Автоматизация SOAR", "EDR / NDR / SIEM", "Purple Team"
       ];
     } else {
       return [
-        "Siber Güvenlik Uzmanı"
+        "SOAR & Playbook Otomasyonu", "EDR / NDR / SIEM", "Mor Takım Çalışmaları"
       ];
     }
   }
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(typeEffect, typingSpeed);
   }
 
-  if (typingTextElement) {
+  if (typingTextElement && !reduceMotion) {
     typeEffect();
   }
 
@@ -271,7 +271,6 @@ document.addEventListener('DOMContentLoaded', () => {
       canvas.height = window.innerHeight;
     }
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
 
     const mouse = {
       x: null,
@@ -426,7 +425,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
     init();
-    window.addEventListener('resize', init);
+    // Mobilde adres çubuğu gizlenince yalnızca yükseklik değişir; parçacıkları sıfırlama
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        init();
+      }
+      if (reduceMotion) animate();
+    });
 
     let closeNodes = [];
 
@@ -538,23 +546,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.stroke();
       }
 
-      requestAnimationFrame(animate);
+      if (!reduceMotion) requestAnimationFrame(animate);
     }
     animate();
   }
 
   const tabButtons = document.querySelectorAll('.tab-btn');
   const tabContents = document.querySelectorAll('.tab-content');
-  const progressBars = document.querySelectorAll('.skill-progress-bar');
-
-  function animateProgressBars() {
-    progressBars.forEach(bar => {
-      const progress = bar.getAttribute('data-progress');
-      bar.style.width = progress;
-    });
-  }
-
-  setTimeout(animateProgressBars, 300);
 
   tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -567,11 +565,6 @@ document.addEventListener('DOMContentLoaded', () => {
         content.classList.remove('active');
         if (content.getAttribute('id') === targetTab) {
           content.classList.add('active');
-
-          if (targetTab === 'skills') {
-            progressBars.forEach(bar => bar.style.width = '0');
-            setTimeout(animateProgressBars, 100);
-          }
         }
       });
     });
@@ -580,6 +573,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cards = document.querySelectorAll('.project-card');
 
   cards.forEach(card => {
+    if (reduceMotion) return;
     card.addEventListener('mousemove', (e) => {
       const cardRect = card.getBoundingClientRect();
       const cardWidth = cardRect.width;
@@ -611,17 +605,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
       projectCards.forEach(card => {
         const cardCategory = card.getAttribute('data-category');
+        clearTimeout(card.filterTimer);
 
         if (filterValue === 'all' || cardCategory === filterValue) {
           card.style.display = 'flex';
-          setTimeout(() => {
+          card.filterTimer = setTimeout(() => {
             card.style.opacity = '1';
             card.style.transform = 'scale(1)';
           }, 50);
         } else {
           card.style.opacity = '0';
           card.style.transform = 'scale(0.8)';
-          setTimeout(() => {
+          card.filterTimer = setTimeout(() => {
             card.style.display = 'none';
           }, 300);
         }
@@ -638,20 +633,35 @@ document.addEventListener('DOMContentLoaded', () => {
     trigger.addEventListener('click', (e) => {
       const projectId = trigger.getAttribute('data-project-id');
       const targetModal = document.getElementById(`modal-${projectId}`);
-      if (targetModal) {
-        targetModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
+      if (targetModal) openModal(targetModal, trigger);
     });
+    activateWithKeyboard(trigger);
   });
+
+  let modalOpener = null;
+
+  function openModal(modal, opener) {
+    modalOpener = opener;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-close').focus({ preventScroll: true });
+  }
 
   function closeModal() {
     const activeModals = document.querySelectorAll('.modal.active');
+    if (!activeModals.length) return;
     activeModals.forEach(modal => {
       modal.classList.remove('active');
+      modal.dispatchEvent(new Event('modalclose'));
     });
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = '';
+    if (modalOpener) modalOpener.focus({ preventScroll: true });
+    modalOpener = null;
   }
+
+  document.querySelectorAll('.modal-contact-link').forEach(link => {
+    link.addEventListener('click', closeModal);
+  });
 
   modalCloses.forEach(closeBtn => {
     closeBtn.addEventListener('click', closeModal);
@@ -669,6 +679,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') {
       closeModal();
     }
+
+    // Sekme tuşu açık pencerenin içinde kalsın
+    const modal = document.querySelector('.modal.active');
+    if (e.key === 'Tab' && modal) {
+      const items = [...modal.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')]
+        .filter(el => el.offsetParent !== null);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!modal.contains(document.activeElement) || (!e.shiftKey && document.activeElement === last)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      }
+    }
   });
 
   const contactForm = document.getElementById('portfolio-contact-form');
@@ -679,13 +705,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const isEn = document.documentElement.classList.contains('lang-en');
       const isDe = document.documentElement.classList.contains('lang-de');
       const isZh = document.documentElement.classList.contains('lang-zh');
+      const isRu = document.documentElement.classList.contains('lang-ru');
 
       const messages = {
-        sending: isEn ? "Sending..." : (isDe ? "Wird gesendet..." : (isZh ? "发送中..." : "Gönderiliyor...")),
-        success: isEn ? "Your message has been sent successfully! I will get back to you soon." : (isDe ? "Ihre Nachricht wurde erfolgreich gesendet! Ich werde mich in Kürze bei Ihnen melden." : (isZh ? "您的留言已成功发送！我会尽快回复您。" : "Mesajınız başarıyla iletildi! En kısa sürede geri döneceğim.")),
-        networkError: isEn ? "A network error occurred. Please check your connection and try again." : (isDe ? "Ein Netzwerkfehler ist aufgetreten. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut." : (isZh ? "网络发生错误，请检查您的连接并重试。" : "Bir ağ bağlantısı hatası oluştu. Lütfen bağlantınızı kontrol edip tekrar deneyin.")),
-        serverError: isEn ? "A server error occurred while sending your message." : (isDe ? "Beim Senden Ihrer Nachricht ist ein Serverfehler aufgetreten." : (isZh ? "发送消息时服务器发生错误。" : "Mesajınız gönderilirken bir sunucu hatası oluştu.")),
-        defaultError: isEn ? "Your message could not be delivered. Please try again later." : (isDe ? "Ihre Nachricht konnte nicht zugestellt werden. Bitte versuchen Sie es später noch einmal." : (isZh ? "您的消息未能送达，请稍后重试。" : "Mesajınız iletilemedi. Lütfen daha sonra tekrar deneyiniz."))
+        sending: isRu ? "Отправка..." : isEn ? "Sending..." : (isDe ? "Wird gesendet..." : (isZh ? "发送中..." : "Gönderiliyor...")),
+        success: isRu ? "Ваше сообщение успешно отправлено! Я скоро вам отвечу." : isEn ? "Your message has been sent successfully! I will get back to you soon." : (isDe ? "Ihre Nachricht wurde erfolgreich gesendet! Ich werde mich in Kürze bei Ihnen melden." : (isZh ? "您的留言已成功发送！我会尽快回复您。" : "Mesajınız başarıyla iletildi! En kısa sürede geri döneceğim.")),
+        networkError: isRu ? "Произошла ошибка сети. Проверьте подключение и попробуйте снова." : isEn ? "A network error occurred. Please check your connection and try again." : (isDe ? "Ein Netzwerkfehler ist aufgetreten. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut." : (isZh ? "网络发生错误，请检查您的连接并重试。" : "Bir ağ bağlantısı hatası oluştu. Lütfen bağlantınızı kontrol edip tekrar deneyin.")),
+        serverError: isRu ? "При отправке сообщения произошла ошибка сервера." : isEn ? "A server error occurred while sending your message." : (isDe ? "Beim Senden Ihrer Nachricht ist ein Serverfehler aufgetreten." : (isZh ? "发送消息时服务器发生错误。" : "Mesajınız gönderilirken bir sunucu hatası oluştu.")),
+        defaultError: isRu ? "Не удалось доставить сообщение. Попробуйте позже." : isEn ? "Your message could not be delivered. Please try again later." : (isDe ? "Ihre Nachricht konnte nicht zugestellt werden. Bitte versuchen Sie es später noch einmal." : (isZh ? "您的消息未能送达，请稍后重试。" : "Mesajınız iletilemedi. Lütfen daha sonra tekrar deneyiniz."))
       };
       return messages[key];
     }
@@ -756,8 +783,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 const isEn = document.documentElement.classList.contains('lang-en');
                 const isDe = document.documentElement.classList.contains('lang-de');
                 const isZh = document.documentElement.classList.contains('lang-zh');
+                const isRu = document.documentElement.classList.contains('lang-ru');
                 const errorMsg = data.errors.map(err => {
-                  if (isEn) {
+                  if (isRu) {
+                    const fields = { email: 'Эл. почта', message: 'Сообщение', name: 'Имя' };
+                    const texts = { 'must be a valid email address': 'укажите корректный адрес', 'is required': 'обязательное поле' };
+                    return `${fields[err.field] || err.field}: ${texts[err.message] || err.message}`;
+                  } else if (isEn) {
                     return `${err.field}: ${err.message}`;
                   } else if (isDe) {
                     let fieldName = err.field === 'email' ? 'E-Mail' : (err.field === 'message' ? 'Nachricht' : (err.field === 'name' ? 'Name' : err.field));
@@ -784,6 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (isEn) prefix = 'Form error';
                 else if (isDe) prefix = 'Formfehler';
                 else if (isZh) prefix = '表单错误';
+                else if (isRu) prefix = 'Ошибка формы';
                 showError(`${prefix}: ${errorMsg}`);
               } else {
                 showError(getFormMessage('defaultError'));
@@ -807,10 +840,6 @@ document.addEventListener('DOMContentLoaded', () => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('active');
-
-        if (entry.target.id === 'about') {
-          setTimeout(animateProgressBars, 200);
-        }
 
         observer.unobserve(entry.target);
       }
@@ -1158,7 +1187,7 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         type: 'medium',
         title: '可疑端口扫描',
-        desc: '来自单个源 IP 地址 of 连续 SYN 端口扫描指向所有 TCP 端口。',
+        desc: '来自单个源 IP 地址的连续 SYN 端口扫描指向所有 TCP 端口。',
         source: '防火墙: 内网网关',
         category: 'FW'
       },
@@ -1434,9 +1463,12 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         `;
 
+        item.setAttribute('role', 'button');
+        item.tabIndex = 0;
         item.addEventListener('click', () => {
           selectAlert(newAlert);
         });
+        activateWithKeyboard(item);
 
         alertListContainer.appendChild(item);
 
@@ -1667,36 +1699,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const gameModal = document.getElementById('game-modal');
-    const gameModalClose = document.getElementById('game-modal-close');
-    const gameModalOverlay = document.getElementById('game-modal-overlay');
 
-    const stopAndCloseGame = () => {
-      triggerGameOver();
-      if (gameModal) {
-        gameModal.classList.remove('active');
-      }
-      document.body.style.overflow = 'auto';
-    };
-
-    if (gameModalClose) {
-      gameModalClose.addEventListener('click', stopAndCloseGame);
-    }
-    if (gameModalOverlay) {
-      gameModalOverlay.addEventListener('click', stopAndCloseGame);
+    function resetGame() {
+      gameLoopActive = false;
+      clearInterval(alertsInterval);
+      alerts.forEach(a => clearInterval(a.timerId));
+      alerts = [];
+      activeAlert = null;
+      health = 100;
+      score = 0;
+      gamePanel.innerHTML = originalGameHTML;
     }
 
-    
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && gameModal && gameModal.classList.contains('active')) {
-        stopAndCloseGame();
-      }
-    });
+    if (gameModal) gameModal.addEventListener('modalclose', resetGame);
+    activateWithKeyboard(easterEggTrigger);
 
     easterEggTrigger.addEventListener('click', () => {
-      if (gameModal) {
-        gameModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
+      if (gameModal) openModal(gameModal, easterEggTrigger);
       gamePanel.classList.remove('hidden');
 
       if (!gameLoopActive && health === 100 && score === 0 && alerts.length === 0) {
@@ -1895,6 +1914,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(walkPanda, 12000);
   }
 
-  initCyberPanda();
+  if (!reduceMotion) initCyberPanda();
 
 });

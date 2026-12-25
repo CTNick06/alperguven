@@ -3239,3 +3239,138 @@ body.nav-active {
   overflow: hidden !important;
   height: 100vh !important;
 }
+
+/* ===== 1.2.0 ===== */
+
+.skill-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.skill-tools span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  border-radius: 6px;
+  color: #0f766e;
+  background: rgba(13, 148, 136, 0.1);
+}
+
+.skill-icon-wrap {
+  flex-shrink: 0;
+}
+
+.form-trap {
+  display: none;
+}
+
+.form-privacy {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+button.btn-secondary {
+  font-size: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+/* Karanlık mod */
+body.dark-mode .glass-card,
+body.dark-mode .filter-btn:not(.active) {
+  background: rgba(18, 38, 38, 0.6);
+}
+
+body.dark-mode .glass-card:hover,
+body.dark-mode .filter-btn:not(.active):hover {
+  background: rgba(24, 52, 52, 0.8);
+}
+
+body.dark-mode .skill-tools span {
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.14);
+}
+
+body.dark-mode .section-tag,
+body.dark-mode .project-tag,
+body.dark-mode .nav-link:hover,
+body.dark-mode .nav-link.active,
+body.dark-mode .filter-btn:not(.active):hover {
+  color: #2dd4bf;
+}
+
+body.dark-mode .form-status.success {
+  color: #34d399;
+}
+
+body.dark-mode .form-status.error {
+  color: #f87171;
+}
+
+@media (max-width: 768px) {
+  .logo {
+    white-space: nowrap;
+    font-size: 1.35rem;
+  }
+
+  .header-controls {
+    margin-left: auto;
+    margin-right: 0.6rem;
+  }
+
+  .typing-container {
+    font-size: 1.3rem;
+  }
+
+  .nav-menu {
+    top: 100%;
+  }
+
+  body.dark-mode .nav-menu {
+    background: rgba(12, 24, 24, 0.985);
+  }
+}
+
+@media (max-width: 350px) {
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .nav-container {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .lang-toggle {
+    padding: 0 0.6rem;
+  }
+
+  .header-controls {
+    gap: 0.3rem;
+    margin-right: 0.3rem;
+  }
+}
+
+/* JavaScript kapalıysa içerik gizli kalmasın */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -3,6 +3,9 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="9E3VUxOC5KAnkoTx1-9x8hw1hHQSPWKTDO0Z34fqRQ0" />
   <title>Abdullah Alper Güven | Cyber Security Engineer & Siber Güvenlik Uzmanı</title>
@@ -10,24 +13,26 @@
     content="Abdullah Alper Güven kişisel portfolyosu. Siber Güvenlik, EDR/NDR, SOAR Entegrasyonları, SIEM Log Yönetimi ve Sistem & Ağ Uzmanlığı.">
 
   
-  <link rel="canonical" href="https://alperguven.com">
+  <link rel="canonical" href="https://alperguven.com/">
 
   
   <meta property="og:type" content="website">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://alperguven.com/">
   <meta property="og:title" content="Abdullah Alper Güven | Cyber Security Engineer & Siber Güvenlik Uzmanı">
   <meta property="og:description" content="Abdullah Alper Güven kişisel portfolyosu. Siber Güvenlik, EDR/NDR, SOAR Entegrasyonları, SIEM Log Yönetimi ve Sistem & Ağ Uzmanlığı.">
-  <meta property="og:image" content="https://alperguven.com/images/ikon.png">
+  <meta property="og:image" content="https://alperguven.com/images/og.png">
 
   
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://alperguven.com/">
-  <meta property="twitter:title" content="Abdullah Alper Güven | Cyber Security Engineer & Siber Güvenlik Uzmanı">
-  <meta property="twitter:description" content="Abdullah Alper Güven kişisel portfolyosu. Siber Güvenlik, EDR/NDR, SOAR Entegrasyonları, SIEM Log Yönetimi ve Sistem & Ağ Uzmanlığı.">
-  <meta property="twitter:image" content="https://alperguven.com/images/ikon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://alperguven.com/">
+  <meta name="twitter:title" content="Abdullah Alper Güven | Cyber Security Engineer & Siber Güvenlik Uzmanı">
+  <meta name="twitter:description" content="Abdullah Alper Güven kişisel portfolyosu. Siber Güvenlik, EDR/NDR, SOAR Entegrasyonları, SIEM Log Yönetimi ve Sistem & Ağ Uzmanlığı.">
+  <meta name="twitter:image" content="https://alperguven.com/images/og.png">
 
   <link rel="icon" type="image/png" href="images/ikon.png">
-  <link rel="stylesheet" href="style.css?v=1.1.0">
+  <link rel="stylesheet" href="style.css?v=1.2.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -115,7 +120,7 @@
 
       <div class="header-controls">
         <div class="lang-dropdown" id="lang-dropdown">
-          <button class="lang-toggle" id="lang-toggle" aria-label="Dili Değiştir / Switch Language">
+          <button class="lang-toggle" id="lang-toggle" aria-expanded="false" aria-label="Dili Değiştir / Switch Language">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -159,7 +164,7 @@
         </button>
       </div>
 
-      <button class="hamburger" id="hamburger-btn" aria-label="Menü">
+      <button class="hamburger" id="hamburger-btn" aria-label="Menü" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -346,8 +351,7 @@
               Sicherheitsautomatisierung. Durch meinen Fokus auf Bedrohungsabwehr, Purple-Team-Aktivitäten,
               EDR/NDR-Lösungen und SIEM/SOAR-Workflow-Automatisierung sichere ich Unternehmens-Infrastrukturen auf
               höchstem Niveau.</span>
-            <span data-lang="zh">我是一名专业的<strong>网络安全专家</strong>，专注于安全事件分析、威胁猎杀和安全自动化工作流。通过专注于威胁消除、紫军行动、EDR/NDR 解决方案 and
-              SIEM/SOAR 流程自动化，我以最高标准保障企业基础设施的网络安全。</span>
+            <span data-lang="zh">我是一名专业的<strong>网络安全专家</strong>，专注于安全事件分析、威胁猎杀和安全自动化工作流。通过专注于威胁消除、紫军行动、EDR/NDR 解决方案和 SIEM/SOAR 流程自动化，我以最高标准保障企业基础设施的网络安全。</span>
             <span data-lang="ru">Я профессиональный <strong>специалист по кибербезопасности</strong>, специализирующийся
               на анализе инцидентов, расследовании угроз (threat hunting) и автоматизации процессов безопасности.
               Фокусируясь на отражении угроз, операциях фиолетовых команд (purple team), решениях EDR/NDR и
@@ -398,7 +402,7 @@
               </div>
             </div>
             <div class="stat-item">
-              <div class="stat-num">2+</div>
+              <div class="stat-num">4</div>
               <div class="stat-label">
                 <span data-lang="tr">Yıl Siber Tecrübe</span>
                 <span data-lang="en">Years of Cyber Exp.</span>
@@ -455,9 +459,7 @@
                   <span data-lang="zh">EPP, EDR & NDR 安全解决方案</span>
                   <span data-lang="ru">Решения безопасности EPP, EDR & NDR</span>
                 </div>
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-bar" data-progress="95%"></div>
-                </div>
+                <div class="skill-tools"><span>Kaspersky EDR</span><span>KATA</span><span>Endpoint Security</span><span>MDR</span></div>
               </div>
             </div>
 
@@ -476,9 +478,7 @@
                   <span data-lang="zh">SOAR (剧本) 设计</span>
                   <span data-lang="ru">Разработка сценариев SOAR (Playbook)</span>
                 </div>
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-bar" data-progress="90%"></div>
-                </div>
+                <div class="skill-tools"><span>Shuffle SOAR</span><span>Playbook</span><span>API</span><span>Regex</span></div>
               </div>
             </div>
 
@@ -496,9 +496,7 @@
                   <span data-lang="zh">SIEM 日志管理与告警分析</span>
                   <span data-lang="ru">Управление логами SIEM и анализ алармов</span>
                 </div>
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-bar" data-progress="88%"></div>
-                </div>
+                <div class="skill-tools"><span>SIEM</span><span>Log</span><span>MDR</span></div>
               </div>
             </div>
 
@@ -517,9 +515,7 @@
                   <span data-lang="zh">系统与网络 (CISCO, 服务器, 活动目录)</span>
                   <span data-lang="ru">Системы и сети (CISCO, Серверы, AD)</span>
                 </div>
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-bar" data-progress="85%"></div>
-                </div>
+                <div class="skill-tools"><span>Cisco</span><span>Linux</span><span>Active Directory</span><span>Hyper-V</span></div>
               </div>
             </div>
 
@@ -538,9 +534,7 @@
                   <span data-lang="zh">Python 工具开发与自动化脚本</span>
                   <span data-lang="ru">Разработка инструментов и скриптов на Python</span>
                 </div>
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-bar" data-progress="80%"></div>
-                </div>
+                <div class="skill-tools"><span>Python</span><span>API</span><span>Regex</span></div>
               </div>
             </div>
 
@@ -549,6 +543,27 @@
 
         <div class="tab-content" id="experience">
           <div class="timeline">
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-meta">
+                <span class="timeline-date">
+                  <span data-lang="tr">04.2025 - Devam ediyor</span>
+                  <span data-lang="en">04.2025 - Present</span>
+                  <span data-lang="de">04.2025 - Heute</span>
+                  <span data-lang="zh">04.2025 - 至今</span>
+                  <span data-lang="ru">04.2025 - Настоящее время</span>
+                </span>
+                <span class="timeline-org">Targon Security</span>
+              </div>
+              <h4 class="timeline-title">
+                <span data-lang="tr">Siber Güvenlik Uzmanı</span>
+                <span data-lang="en">Cybersecurity Specialist</span>
+                <span data-lang="de">Spezialist für Cybersicherheit</span>
+                <span data-lang="zh">网络安全专家</span>
+                <span data-lang="ru">Специалист по кибербезопасности</span>
+              </h4>
+            </div>
 
             <div class="timeline-item">
               <div class="timeline-dot"></div>
@@ -724,11 +739,9 @@
                 <span data-lang="ru">Глобальные сертификаты Лаборатории Касперского</span>
               </h4>
               <ul class="cert-desc">
-                <li><strong>Certified Professional:</strong> KATA Platform & EDR Expert (Sertifika No: 025.6-XXXXX)</li>
-                <li><strong>Certified Professional:</strong> Kaspersky Endpoint Security & Management (Sertifika No:
-                  002.12.1-XXXXX)</li>
-                <li><strong>Certified Professional:</strong> Kaspersky Endpoint Security Cloud (Sertifika No:
-                  040.16-XXXXX)</li>
+                <li><strong>Certified Professional:</strong> KATA Platform & EDR Expert</li>
+                <li><strong>Certified Professional:</strong> Kaspersky Endpoint Security & Management</li>
+                <li><strong>Certified Professional:</strong> Kaspersky Endpoint Security Cloud</li>
               </ul>
             </div>
 
@@ -860,7 +873,7 @@
 
     <div class="portfolio-grid">
 
-      <div class="glass-panel project-card" data-category="soar" data-project-id="p1">
+      <div class="glass-panel project-card" data-category="soar" data-project-id="p1" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="project-image">
           <img src="images/soar.webp" alt="Shuffle SOAR Güvenlik Entegrasyonları" loading="lazy">
           <div class="project-overlay">
@@ -911,7 +924,7 @@
         </div>
       </div>
 
-      <div class="glass-panel project-card" data-category="security" data-project-id="p2">
+      <div class="glass-panel project-card" data-category="security" data-project-id="p2" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="project-image">
           <img src="images/nesus.webp" alt="Nessus Zafiyet Tarama ve Sızma Analizi" loading="lazy">
           <div class="project-overlay">
@@ -1031,12 +1044,7 @@
                   d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
               </svg>
             </a>
-            <a href="#" class="social-btn" aria-label="GitHub">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path
-                  d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
-              </svg>
-            </a>
+            <!-- GitHub: profil adresi netlesince buraya eklenecek -->
           </div>
         </div>
       </div>
@@ -1100,7 +1108,17 @@
                 data-placeholder-ru="Напишите здесь детали вашего сообщения..." required></textarea>
             </div>
 
-            <div id="form-response-status" class="form-status"></div>
+            <input type="text" name="_gotcha" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <p class="form-privacy">
+              <span data-lang="tr">Formu gönderdiğinizde adınız, e-posta adresiniz ve mesajınız yalnızca size yanıt verebilmem için kullanılır ve Formspree (ABD) hizmeti üzerinden iletilir. Verilerinizin silinmesini bu formdan isteyebilirsiniz.</span>
+              <span data-lang="en">When you submit this form, your name, email address and message are used only to reply to you and are delivered through Formspree (USA). You can request deletion of your data using this form.</span>
+              <span data-lang="de">Beim Absenden werden Ihr Name, Ihre E-Mail-Adresse und Ihre Nachricht nur zur Beantwortung verwendet und über Formspree (USA) übermittelt. Die Löschung Ihrer Daten können Sie über dieses Formular verlangen.</span>
+              <span data-lang="zh">提交此表单后，您的姓名、电子邮箱和留言仅用于回复您，并通过 Formspree（美国）传送。您可以通过此表单要求删除您的数据。</span>
+              <span data-lang="ru">После отправки формы ваше имя, адрес эл. почты и сообщение используются только для ответа вам и передаются через сервис Formspree (США). Запросить удаление данных можно через эту же форму.</span>
+            </p>
+
+            <div id="form-response-status" class="form-status" role="status" aria-live="polite"></div>
 
             <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="align-self: flex-start;">
               <span>
@@ -1116,7 +1134,7 @@
       </div>
     </div>
   </section>
-  <div class="modal" id="modal-p1">
+  <div class="modal" id="modal-p1" role="dialog" aria-modal="true" aria-label="Shuffle SOAR">
     <div class="modal-overlay"></div>
     <div class="modal-content glass-panel">
       <button class="modal-close" id="modal-close-p1" aria-label="Kapat">
@@ -1222,26 +1240,26 @@
             ветвлением и триггерами, которые сжимают время ручного вмешательства.</span>
         </p>
         <div class="modal-links">
-          <a href="#contact" class="btn btn-primary">
+          <a href="#contact" class="btn btn-primary modal-contact-link">
             <span data-lang="tr">Bilgi Al</span>
             <span data-lang="en">Get Info</span>
             <span data-lang="de">Info anfordern</span>
             <span data-lang="zh">获取信息</span>
             <span data-lang="ru">Получить информацию</span>
           </a>
-          <a href="#" class="btn btn-secondary modal-btn-close">
+          <button type="button" class="btn btn-secondary modal-btn-close">
             <span data-lang="tr">Geri Dön</span>
             <span data-lang="en">Go Back</span>
             <span data-lang="de">Zurück</span>
             <span data-lang="zh">返回</span>
             <span data-lang="ru">Назад</span>
-          </a>
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="modal" id="modal-p2">
+  <div class="modal" id="modal-p2" role="dialog" aria-modal="true" aria-label="Nessus">
     <div class="modal-overlay"></div>
     <div class="modal-content glass-panel">
       <button class="modal-close" id="modal-close-p2" aria-label="Kapat">
@@ -1338,20 +1356,20 @@
             пентесты целевых машин и подтвердил эффективность решений по устранению этих уязвимостей.</span>
         </p>
         <div class="modal-links">
-          <a href="#contact" class="btn btn-primary">
+          <a href="#contact" class="btn btn-primary modal-contact-link">
             <span data-lang="tr">Bilgi Al</span>
             <span data-lang="en">Get Info</span>
             <span data-lang="de">Info anfordern</span>
             <span data-lang="zh">获取信息</span>
             <span data-lang="ru">Получить информацию</span>
           </a>
-          <a href="#" class="btn btn-secondary modal-btn-close">
+          <button type="button" class="btn btn-secondary modal-btn-close">
             <span data-lang="tr">Geri Dön</span>
             <span data-lang="en">Go Back</span>
             <span data-lang="de">Zurück</span>
             <span data-lang="zh">返回</span>
             <span data-lang="ru">Назад</span>
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -1401,13 +1419,13 @@
   </footer>
 
   <section class="easter-egg-area" id="easter-egg">
-    <div class="easter-egg-trigger-container" id="easter-egg-trigger">
+    <div class="easter-egg-trigger-container" id="easter-egg-trigger" role="button" tabindex="0" aria-haspopup="dialog">
       <span class="glitch-text">guest@guven.sec:~$ <span
           class="terminal-blink-text">init_override_protocol</span></span>
     </div>
   </section>
 
-  <div class="modal" id="game-modal">
+  <div class="modal" id="game-modal" role="dialog" aria-modal="true" aria-label="SOC Simulator">
     <div class="modal-overlay" id="game-modal-overlay"></div>
     <div class="modal-content glass-panel game-modal-content">
       <button class="modal-close" id="game-modal-close" aria-label="Kapat">
@@ -1528,7 +1546,7 @@
       </div>
     </div>
   </div>
-  <script src="app.js?v=1.1.0" defer></script>
+  <script src="app.js?v=1.2.0" defer></script>
 </body>
 
 </html>
