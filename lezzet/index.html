@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezzet Mahallesi</title>
+<meta name="description" content="Kendi restoranını kare kare kur, cephesini duvar duvar döşe, mutfağı döndür. Windows için ücretsiz Türkçe restoran oyunu.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5b3219">
+<meta property="og:title" content="Lezzet Mahallesi">
+<meta property="og:description" content="Kendi restoranını kare kare kur, cephesini duvar duvar döşe, mutfağı döndür.">
+<meta property="og:image" content="https://alperguven.com/lezzet/gorsel/kapak.jpg">
+<link rel="icon" href="cizim/lokanta/yemek_simit.webp">
+<link rel="preload" href="yazi/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="atla" href="#cephe">İçeriğe geç</a>
+
+<header class="acilis" id="ust">
+  <canvas id="sahne" role="img" aria-label="Mahallede kare kare kurulan bir restoran; önünden insanlar ve arabalar geçiyor"></canvas>
+  <nav aria-label="Sayfa">
+    <a href="#cephe">Cepheni kur</a><a href="#mutfak">Mutfak</a><a href="#menu">Menü</a><a href="#indir">İndir</a>
+  </nav>
+  <div class="tabela">
+    <div class="tahta"><h1>Lezzet Mahallesi</h1></div>
+    <p>Kareyi sen koy, duvarı sen seç, yemeği yetiştir. Mahallede iki restoran birbirine benzemesin.</p>
+    <div class="dugmeler">
+      <a class="dugme ana" href="LezzetMahallesi.zip" download>Windows için indir</a>
+      <a class="dugme" href="#cephe">Cepheni kur</a>
+    </div>
+    <p class="kucuk">Ücretsiz. Kurulum ve üyelik istemez.</p>
+  </div>
+  <button type="button" class="yeniden" id="yeniden">Baştan kur</button>
+</header>
+
+<main>
+<section class="cephe" id="cephe">
+  <div class="kap">
+    <div class="baslik">
+      <h2>Bu restoran senin olsaydı?</h2>
+      <p>Parçayı seç, binada istediğin yere tıkla. Her duvar, pencere ve tente ayrı ayrı senin. Burada birkaç örnek var, oyunda 60 parça seni bekliyor.</p>
+    </div>
+    <div class="atolye">
+      <div class="vitrin">
+        <canvas id="kur" aria-label="Kurduğun restoran. Seçtiğin parçayı koymak için bir duvara dokun."></canvas>
+        <p class="ipucu" id="ipucu" role="status"></p>
+      </div>
+      <div class="raf">
+        <label class="ad">Restoranının adı<input id="ad" maxlength="22" value="Senin Lokantan" autocomplete="off"></label>
+        <div class="sekmeler" id="sekmeler" role="group" aria-label="Parça türü"></div>
+        <div class="parcalar" id="parcalar"></div>
+        <div class="satir">
+          <div class="secenek" role="group" aria-label="Kat sayısı" id="katlar"></div>
+          <button type="button" class="dugme" id="aksam" aria-pressed="false">Akşam olsun</button>
+          <button type="button" class="dugme" id="resim">Resmini kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mutfak" id="mutfak">
+  <div class="kap">
+    <div class="baslik">
+      <h2>Mutfakta her tabağın bir yolu var</h2>
+      <p>Tava ve tabak sayılı. Bulaşık birikirse ocak bekler, müşteri de. İyi kurulmuş bir mutfak daha hızlı servis demek, hızlı servis de daha çok para.</p>
+    </div>
+    <ol class="yol" id="yol"></ol>
+    <ul class="kurallar">
+      <li><b>Bekletme yok.</b> Hiçbir şey saatlerce inşa edilmez. Enerji çubuğu ve günlük sınır da yok.</li>
+      <li><b>Emeğin sayılır.</b> Bir işi kendin yapınca 30 saniye boyunca bütün para ve XP 1,5 kat gelir.</li>
+      <li><b>Kötü hizmet kazandırmaz.</b> 1 yıldız veren müşteri ödeme yapmaz.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="kap ikili"><div class="baslik">
+    <h2>Mercimek çorbasından ramene</h2>
+    <p>Türk mutfağı ve dünya mutfağı aynı menüde. Yemeği öğren, ustalaş, fiyatını artır.</p>
+  </div>
+  <div class="yemekler" id="yemekler" aria-hidden="true"></div></div>
+</section>
+
+<section class="mahalle">
+  <div class="kap ikili">
+    <div class="baslik">
+      <h2>1.000 komşun var, hepsinin damak tadı başka</h2>
+      <p>Kimi balkonda oturmayı sever, kimi yemeğini çabuk ister. Müdavim olanlar davet verir, anı fotoğrafları albümüne girer.</p>
+      <p>Bahçen var, üç kata kadar çıkarsın. 50. seviyeye varınca bütün parçalar açılmış olur; asıl oyun da orada, tasarımda başlar.</p>
+    </div>
+    <figure><img src="gorsel/oyun.jpg" width="690" height="800" loading="lazy" alt="Oyundan akşam görüntüsü: iki katlı, tuğla cepheli, kırmızı tenteli bir restoran"><figcaption>Oyunun içinden, akşam servisi</figcaption></figure>
+  </div>
+  <div class="kalabalik" id="kalabalik" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer class="aksam" id="indir">
+  <canvas id="gece" role="img" aria-label="Akşam olmuş, restoranın camları ve sokak lambaları yanıyor"></canvas>
+  <div class="kap">
+    <h2>Işıklar yandı, mutfak seni bekliyor</h2>
+    <div class="dugmeler">
+      <a class="dugme ana" href="LezzetMahallesi.zip" download>Windows için indir (85 MB)</a>
+    </div>
+    <div class="notlar">
+      <div><h3>Bu bir deneme sürümü</h3><p>Para ve XP 12 kat hızlı gelir, tanıtımdan sonra köşedeki düğmeyle seviye atlayabilirsin. Kaydın kendi cihazında kalır. Hesap, arkadaşlar ve skor tablosu bu sürümde kapalı.</p></div>
+      <div><h3>Nasıl açılır?</h3><p>İnen zip dosyasını aç, içindeki programa çift tıkla. Program imzalı olmadığı için "Windows bilgisayarınızı korudu" yazabilir. "Ek bilgi", sonra "Yine de çalıştır" ile açılır.</p></div>
+      <div data-depo><h3>Bir sorun mu gördün?</h3><p>Ne yaparken olduğunu ve varsa ekran görüntüsünü yaz, düzeltelim. <a id="hata" href="#indir">Sorun bildir</a></p></div>
+    </div>
+    <p class="kucuk">Lezzet Mahallesi, sürüm 9. Çizimler yapay zekâyla üretildi.</p>
+  </div>
+</footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>
