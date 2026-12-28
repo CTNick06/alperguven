@@ -40,6 +40,18 @@ h1{color:#fff3dc;font-size:clamp(44px,5.4vw,66px);font-weight:800;line-height:.9
 .tabela .kucuk{display:inline-block;margin-top:12px;padding:3px 12px;border-radius:9px;background:#fff3dcde;font-weight:600}
 .yeniden{position:absolute;z-index:1;right:max(20px,3vw);bottom:20px;min-height:44px;padding:4px 16px;border:3px solid var(--kahve);border-radius:12px;background:var(--kagit);color:var(--kahve);font-family:inherit;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
 
+/* Sayılar: kiler rafı */
+.sayilar{padding-block:clamp(48px,7vw,92px);background:var(--kagit)}
+.raflar{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:30px;margin-top:34px}
+.raflar li{display:grid;grid-template-rows:150px auto;text-align:center}
+.raflar img{align-self:end;justify-self:center;max-width:78%;height:auto;max-height:142px;object-fit:contain}
+.raflar .doku{width:142px;height:104px;object-fit:cover;border:3px solid var(--kahve);border-radius:10px;margin-bottom:10px}
+.raflar p{height:100%;padding:12px 14px 16px;background:var(--tahta) #6d3d20;border-block:4px solid var(--kahve);color:#fff3dc;font-weight:600;line-height:1.25;text-wrap:balance}
+.raflar li:nth-child(4n+1) p{border-left:4px solid var(--kahve);border-radius:12px 0 0 12px}.raflar li:nth-child(4n) p{border-right:4px solid var(--kahve);border-radius:0 12px 12px 0}
+.raflar b{display:block;font-size:clamp(34px,4vw,50px);font-weight:800;line-height:1.05;color:#ffd866;font-variant-numeric:tabular-nums}
+figure.genis{max-width:none;margin-top:52px;transform:rotate(-.6deg);box-shadow:0 10px 0 #4a2a1726}
+figure.genis img{aspect-ratio:5/3;border-color:#fff}figure.genis figcaption{background:#fff}
+
 /* Cephe atölyesi */
 .cephe{padding-block:clamp(48px,7vw,92px);background:var(--tahta) #6d3d20;color:#fff3dc;border-block:6px solid var(--kahve)}
 .cephe h2{text-shadow:0 3px 0 #3a1f10}
@@ -70,19 +82,29 @@ h1{color:#fff3dc;font-size:clamp(44px,5.4vw,66px);font-weight:800;line-height:.9
 @keyframes tasin{0%{opacity:0;transform:translateX(-90px) translateY(26px)}4%{opacity:1;transform:translateX(-46px) translateY(-14px)}8%,14%{opacity:1;transform:translateY(10px)}18%{opacity:0;transform:translateX(70px) translateY(-6px)}100%{opacity:0;transform:translateX(70px)}}
 .yol span{margin:14px -12px 0;padding:12px 10px 14px;background:var(--kahve);color:#fff3dc;font-weight:600;line-height:1.25;font-size:16px}
 .yol b{display:block;font-size:20px;color:#ffd866}
+.depolar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:44px;font-size:18px}
+.depolar h3{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.depolar ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;line-height:1.25}
+.depolar li img{display:block;height:190px;width:auto;margin:0 auto 8px}.depolar li b{display:block;font-size:20px}
 .kurallar{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px;font-size:18px}
 .kurallar b{display:block;font-size:23px;line-height:1.2}
 
 /* Menü */
 .menu{padding-block:clamp(48px,6vw,84px);background:var(--domates);color:#fff3dc;overflow:hidden}
-.yemekler{display:flex;justify-content:center;align-items:center}
-.yemekler img{width:38%;margin-inline:-2%;transition:transform .2s}.yemekler img:nth-child(2){transform:translateY(-22px)}
-.yemekler img:hover{transform:translateY(-30px) rotate(-4deg)}
+.menu .dugme{margin-top:22px}
+.kitap{position:relative;aspect-ratio:900/560;container-type:inline-size;color:var(--kahve)}
+.kitap .zemin{position:absolute;inset:0;width:100%;height:100%}
+.sol,.sag{position:absolute;top:12%;bottom:16%;width:35%;display:grid;place-content:center;justify-items:center;text-align:center}
+.sol{left:11%}.sag{right:11%}
+.sol img{width:30cqw;height:30cqw;object-fit:contain}
+.sag b{font-size:max(17px,4.6cqw);line-height:1.1;color:var(--domates)}.sag span{margin-top:6px;font-size:max(14px,2.6cqw);line-height:1.2}
+.kitap.cikti .sol img,.kitap.cikti .sag b{animation:pat .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pat{from{transform:scale(.7)}}
 
 /* Mahalle */
 .mahalle{padding-top:clamp(52px,7vw,96px);background:#5fa9b8;color:#17323a;overflow:hidden}
 .ikili{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
-.mahalle p+p{margin-top:14px}
+.menu p+p,.mahalle p+p{margin-top:14px}
 figure img{display:block;width:100%;aspect-ratio:69/80;object-fit:cover;border:12px solid #fffaf0;border-bottom:0;border-radius:6px 6px 0 0}
 figure{transform:rotate(1.6deg);box-shadow:0 12px 0 #17323a30;max-width:440px;justify-self:center}
 figcaption{padding:9px 14px 13px;background:#fffaf0;border-radius:0 0 6px 6px;font-weight:700;text-align:center;color:var(--kahve)}
@@ -104,7 +126,7 @@ figcaption{padding:9px 14px 13px;background:#fffaf0;border-radius:0 0 6px 6px;fo
   .atolye,.ikili{grid-template-columns:minmax(0,1fr)}
   .vitrin{height:min(66vh,520px)}.raf{height:auto}.parcalar{max-height:256px}
   .yol{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .kurallar,.notlar{grid-template-columns:minmax(0,1fr);gap:20px}
+  .kurallar,.notlar,.depolar{grid-template-columns:minmax(0,1fr);gap:20px}
 }
 @media(max-width:700px){
   .acilis{height:max(100svh,760px);max-height:900px}
@@ -114,7 +136,11 @@ figcaption{padding:9px 14px 13px;background:#fffaf0;border-radius:0 0 6px 6px;fo
   .tabela>p:not(.kucuk){margin-top:12px;font-size:17px;padding:10px 14px}
   .tabela .dugmeler{margin-top:12px;gap:8px}.tabela .dugme{padding-inline:15px}.tabela .kucuk{display:none}
   .yeniden{bottom:12px}
+  .raflar{grid-template-columns:repeat(2,minmax(0,1fr))}.raflar li{grid-template-rows:128px auto}.raflar img{max-height:120px}
+  .raflar li:nth-child(odd) p{border-left:4px solid var(--kahve);border-radius:12px 0 0 12px}.raflar li:nth-child(even) p{border-right:4px solid var(--kahve);border-radius:0 12px 12px 0}
+  figure.genis img{border-width:7px;border-bottom:0}.depolar li img{height:130px}.depolar ul{font-size:16px}
   .yol{grid-template-columns:repeat(2,minmax(0,1fr))}.yol li{grid-template-rows:130px auto}.yol li>img{height:122px}
+  .kalabalik img:nth-child(n+6){display:none}
   .kalabalik{height:170px}.kalabalik img{height:136px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.yol .kap2{opacity:1}}

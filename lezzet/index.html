@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezzet Mahallesi</title>
-<meta name="description" content="Kendi restoranını kare kare kur, cephesini duvar duvar döşe, mutfağı döndür. Windows için ücretsiz Türkçe restoran oyunu.">
+<meta name="description" content="Kendi restoranını kare kare kur, cephesini duvar duvar döşe, mutfağı döndür. 147 yemek, 257 eşya, 1.000 komşu. Windows için ücretsiz Türkçe restoran oyunu.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#5b3219">
 <meta property="og:title" content="Lezzet Mahallesi">
@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://alperguven.com/lezzet/gorsel/kapak.jpg">
 <link rel="icon" href="cizim/lokanta/yemek_simit.webp">
 <link rel="preload" href="yazi/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=12.1">
 </head>
 <body>
 <a class="atla" href="#cephe">İçeriğe geç</a>
@@ -35,6 +35,26 @@
 </header>
 
 <main>
+<section class="sayilar" id="sayilar">
+  <div class="kap">
+    <div class="baslik">
+      <h2>Rafta neler var?</h2>
+      <p>Mahalle her sürümde biraz daha büyüyor. Sürüm 12.1 ile son sayım böyle.</p>
+    </div>
+    <ul class="raflar">
+      <li><img src="cizim/lokanta/bina_sinema.webp" alt=""><p><b>3.539</b> çizim, simitten sinemaya</p></li>
+      <li><img src="cizim/lokanta/yemek_iskender.webp" alt=""><p><b>147</b> yemek ve içecek</p></li>
+      <li><img src="cizim/lokanta/mutfak_depo_01.webp" alt=""><p><b>118</b> malzeme</p></li>
+      <li><img src="cizim/lokanta/mutfak_tas_firin_01.webp" alt=""><p><b>257</b> mobilya, mutfak ve dekor eşyası</p></li>
+      <li><img src="cizim/dis/kapi_cift.webp" alt=""><p><b>60</b> dış cephe parçası</p></li>
+      <li><img class="doku" src="cizim/lokanta/zemin_mavi_cini.webp" alt=""><p><b>36</b> zemin ve duvar kaplaması</p></li>
+      <li><img src="cizim/lokanta/kisi_satinalmaci_erkek.webp" alt=""><p><b>42</b> farklı karakter</p></li>
+      <li><img src="cizim/lokanta/kisi_nine.webp" alt=""><p><b>1.000</b> adı ve damak tadı olan komşu</p></li>
+    </ul>
+    <figure class="genis"><img src="gorsel/salon.jpg" width="1410" height="846" loading="lazy" alt="Oyundan görüntü: tuğla duvarlı bir salonda aşçılar pişiriyor, garson sipariş alıyor, önündeki caddeden arabalar geçiyor"><figcaption>Oyunun içinden, 22. seviyede bir salon</figcaption></figure>
+  </div>
+</section>
+
 <section class="cephe" id="cephe">
   <div class="kap">
     <div class="baslik">
@@ -67,6 +87,14 @@
       <p>Tava ve tabak sayılı. Bulaşık birikirse ocak bekler, müşteri de. İyi kurulmuş bir mutfak daha hızlı servis demek, hızlı servis de daha çok para.</p>
     </div>
     <ol class="yol" id="yol"></ol>
+    <div class="depolar">
+      <div><h3>Depon boşsa mutfak durur</h3><p>Satın almacın 6 dükkandan kasa kasa malzeme taşır: manav, bakkal, şarküteri, kasap, aktar ve balıkçı. Depoda malzemesi olmayan yemek sipariş edilmez.</p></div>
+      <ul>
+        <li><img src="cizim/lokanta/mutfak_depo_01.webp" alt=""><b>Dolap</b>Her şeyi tutar</li>
+        <li><img src="cizim/lokanta/mutfak_buzdolabi_01.webp" alt=""><b>Buzdolabı</b>Süt, peynir, yumurta</li>
+        <li><img src="cizim/lokanta/mutfak_buzluk_01.webp" alt=""><b>Buzluk</b>Et ve balık</li>
+      </ul>
+    </div>
     <ul class="kurallar">
       <li><b>Bekletme yok.</b> Hiçbir şey saatlerce inşa edilmez. Enerji çubuğu ve günlük sınır da yok.</li>
       <li><b>Emeğin sayılır.</b> Bir işi kendin yapınca 30 saniye boyunca bütün para ve XP 1,5 kat gelir.</li>
@@ -76,11 +104,19 @@
 </section>
 
 <section class="menu" id="menu">
-  <div class="kap ikili"><div class="baslik">
-    <h2>Mercimek çorbasından ramene</h2>
-    <p>Türk mutfağı ve dünya mutfağı aynı menüde. Yemeği öğren, ustalaş, fiyatını artır.</p>
+  <div class="kap ikili">
+    <div class="baslik">
+      <h2>Şansına ne çıkacak?</h2>
+      <p>Yeni yemekler tarif kitabından gelir. Mutlu müşteriler çubuğu doldurur, dolunca kitap açılır, sayfalar hızla döner ve birinde durur. Bazen seviyenin üstünden nadir bir tarif bile çıkar.</p>
+      <p>Kitapta mercimek çorbasından suşiye, künefeden Wellington'a 131 yemek ve 16 içecek var. Müşterin çorbayı kaşıkla, burgeri elle yer.</p>
+      <button type="button" class="dugme" id="cevir">Kitabı çevir</button>
+    </div>
+    <div class="kitap" id="kitap">
+      <img class="zemin" src="cizim/lokanta/tarif_kitabi_acik.webp" width="900" height="560" alt="">
+      <div class="sol"><img id="tarifResim" alt=""></div>
+      <div class="sag" role="status"><b id="tarifAd"></b><span id="tarifMutfak"></span></div>
+    </div>
   </div>
-  <div class="yemekler" id="yemekler" aria-hidden="true"></div></div>
 </section>
 
 <section class="mahalle">
@@ -88,6 +124,7 @@
     <div class="baslik">
       <h2>1.000 komşun var, hepsinin damak tadı başka</h2>
       <p>Kimi balkonda oturmayı sever, kimi yemeğini çabuk ister. Müdavim olanlar davet verir, anı fotoğrafları albümüne girer.</p>
+      <p>Otoparkın ötesindeki çarşı meydanında fıskiye, sinema ve postane var; sokakta taksiler, bisikletliler ve kuşlar dolaşır. Arka planda da oyunun kendi müziği çalar.</p>
       <p>Bahçen var, üç kata kadar çıkarsın. 50. seviyeye varınca bütün parçalar açılmış olur; asıl oyun da orada, tasarımda başlar.</p>
     </div>
     <figure><img src="gorsel/oyun.jpg" width="690" height="800" loading="lazy" alt="Oyundan akşam görüntüsü: iki katlı, tuğla cepheli, kırmızı tenteli bir restoran"><figcaption>Oyunun içinden, akşam servisi</figcaption></figure>
@@ -104,12 +141,12 @@
       <a class="dugme ana" href="LezzetMahallesi.exe" download>Windows için indir (36 MB)</a>
     </div>
     <div class="notlar">
-      <div><h3>Bu bir deneme sürümü</h3><p>Para ve XP 5 kat hızlı gelir. Köşedeki hile menüsünden oyun hızını, seviyeyi ve parayı değiştirebilir, bütün tarifleri açabilirsin. Kaydın kendi cihazında kalır. Hesap, arkadaşlar ve skor tablosu bu sürümde kapalı.</p></div>
+      <div><h3>Bu bir deneme sürümü</h3><p>Para ve XP 5 kat hızlı gelir. Köşedeki hile menüsünden oyun hızını, seviyeyi ve parayı değiştirebilir, bütün tarifleri açabilirsin. Kaydın kendi cihazında kalır. Arkadaşının restoranına gidip birlikte çalışma, hesap ve skor tablosu oyunda var ama bu sürümde kapalı.</p></div>
       <div><h3>Nasıl açılır?</h3><p>İnen programa çift tıkla, kurulum yok. Tarayıcı indirirken uyarırsa "Sakla" de. Program imzalı olmadığı için "Windows bilgisayarınızı korudu" yazabilir. "Ek bilgi", sonra "Yine de çalıştır" ile açılır.</p></div>
       <div data-depo><h3>Bir sorun mu gördün?</h3><p>Ne yaparken olduğunu ve varsa ekran görüntüsünü yaz, düzeltelim. <a id="hata" href="#indir">Sorun bildir</a></p></div>
-    </div>    
+    </div>
   </div>
 </footer>
-<script type="module" src="site.js"></script>
+<script type="module" src="site.js?v=12.1"></script>
 </body>
 </html>
