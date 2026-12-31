@@ -47,6 +47,7 @@ figcaption b { font-weight: 900; color: var(--koz); }
 .liste h3 { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 3px solid var(--koz); font-size: 22px; font-weight: 900; line-height: 1.3; }
 .liste h3 span { color: var(--koz); }
 .liste li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid rgb(255 255 255 / .12); font-weight: 700; }
+.liste a { color: inherit; text-decoration-color: var(--koz); text-underline-offset: 4px; }
 .liste small { flex: none; font-size: 15px; font-weight: 500; color: #d9c0cf; }
 
 .sahil { background: #1f6072; }
